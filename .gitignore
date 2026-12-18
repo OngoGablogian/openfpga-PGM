@@ -1,0 +1,12 @@
+*/src/fpga/db/
+*/src/fpga/incremental_db/
+*/src/fpga/output_files/
+*/src/fpga/*.qws
+*/src/fpga/*.smsg
+*/src/fpga/greybox_tmp/
+baseline/
+*.rbf_r
+*.rom
+# Last fitter seed that met timing (CI build, cached between runs)
+.fit-seed
+__pycache__/
