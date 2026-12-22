@@ -1,0 +1,231 @@
+<misterromdescription>
+	<name>The Gladiator / Shen Jian Fu Mo Lu / Shen Jian Fengyun (M68k label V100) (ARM label V100, ROM 01/16/03 SHEN JIAN)</name>
+	<setname>theglad100</setname>
+	<year>2003</year>
+	<manufacturer>IGS</manufacturer>
+	<rbf>IGSPGM</rbf>
+	<rotation>horizontal</rotation>
+	<mameversion>0289</mameversion>
+	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
+	<switches default="ffff">
+		<dip name="Service Mode" bits="0" ids="On,Off"/>
+		<dip name="Music" bits="1" ids="Off,On"/>
+		<dip name="Voice" bits="2" ids="Off,On"/>
+		<dip name="Free Play" bits="3" ids="On,Off"/>
+		<dip name="Stop" bits="4" ids="On,Off"/>
+		<dip name="Unused 1" bits="5" ids="On,Off"/>
+		<dip name="Unused 2" bits="6" ids="On,Off"/>
+		<dip name="Debug" bits="7" ids="On,Off"/>
+		<dip name="Region" bits="8,15" ids="China,Taiwan,Korea,Hong Kong,Spanish Territ.,World,Don't Change" values="0,1,3,4,5,6,255"/>
+	</switches>
+	<rom index="0" md5="5f679fbf94ea0e4c0fdc30b5d09a3ec3" address="0x30000000" zip="pgm.zip|theglad.zip|theglad100.zip">
+		<!-- SYSTEM INFO (game id = 20) -->
+		<part>14 00</part>
+
+		<!-- BIOS PROG / TILE / MUSIC -->
+		<part>00 00020000 00000000</part>
+		<part name="pgm_p02s.u20" crc="78c15fa2"/>
+		<part>01 00200000 00000000</part>
+		<part name="pgm_t01s.rom" crc="1a7123a0"/>
+		<part>02 00200000 00000000</part>
+		<part name="pgm_m01s.rom" crc="45ae7159"/>
+
+		<!-- CART PROG (68k, plaintext) -->
+		<part>03 00080000 00100000</part>
+		<part name="u6.rom" crc="14c85212"/>
+
+		<!-- CART TILE -->
+		<part>04 00800000 00180000</part>
+		<part name="igs_t04601w64m.u33" crc="e5dab371"/>
+
+		<!-- CART MUSIC (ICS @0x400000) -->
+		<part>05 00800000 00400000</part>
+		<part name="igs_w04601b64m.u1" crc="5f15ddb3"/>
+
+		<!-- A ROM (sprite colour) -->
+		<part>06 01800000 00000000</part>
+		<part name="igs_a04601w64m.u2" crc="d9b2e004"/>
+		<part name="igs_a04602w64m.u4" crc="14f22308"/>
+		<part name="igs_a04603w64m.u6" crc="8f621e17"/>
+
+		<!-- B ROM (sprite mask) -->
+		<part>07 00c00000 00000000</part>
+		<part name="igs_b04601w64m.u11" crc="ee72bccf"/>
+		<part name="igs_b04602w32m.u12" crc="7dba9c38"/>
+
+		<!-- IGS027A INTERNAL ARM ROM: synthesized 0x188 execute-only area
+		     (NO_DUMP on hardware; reconstructed as MAME does) followed by the
+		     real dumped internal-ROM body at 0x188.  Total 0x4000. -->
+		<part>09 00004000 00000000</part>
+		<part>
+			0A 00 00 EA FE FF FF EA FE FF FF EA FE FF FF EA
+			FE FF FF EA FE FF FF EA FE FF FF EA 00 F0 9F E5
+			10 00 00 08 10 00 00 08 FE FF FF EA FE FF FF EA
+			D2 00 A0 E3 00 F0 21 E1 01 40 A0 E3 06 4B 84 E2
+			FA 0C A0 E3 04 D8 80 E0 D1 00 A0 E3 00 F0 21 E1
+			F6 0C A0 E3 04 D8 80 E0 D7 00 A0 E3 00 F0 21 E1
+			FF 0C A0 E3 04 D8 80 E0 DB 00 A0 E3 00 F0 21 E1
+			40 41 C4 E1 FE 0C A0 E3 04 D8 80 E0 D3 00 A0 E3
+			00 F0 21 E1 01 4A A0 E3 01 0B A0 E3 04 D8 80 E0
+			0F 5A A0 E3 08 00 A0 E3 05 88 80 E0 10 00 A0 E3
+			00 00 C8 E5 05 78 A0 E1 01 6A A0 E3 12 00 A0 E3
+			02 0A 80 E2 06 68 80 E0 00 60 87 E5 D3 00 A0 E3
+			00 F0 21 E1 01 40 A0 E3 06 4B 84 E2 F2 0C A0 E3
+			04 D8 80 E0 13 00 A0 E3 00 F0 21 E1 28 00 00 EA
+			FE FF FF EA FE FF FF EA 04 E0 2D E5 D3 00 A0 E3
+			00 F0 21 E1 04 E0 9D E4 1E FF 2F E1 04 E0 2D E5
+			13 00 A0 E3 00 F0 21 E1 04 E0 9D E4 1E FF 2F E1
+			D1 00 A0 E3 00 F0 21 E1 B8 D0 9F E5 D3 00 A0 E3
+			00 F0 21 E1 B0 D0 9F E5 B8 10 9F E5 00 00 A0 E3
+			00 00 81 E5 02 F3 A0 E3 FE FF FF EA FE FF FF EA
+			FE FF FF EA FE FF FF EA FE FF FF EA FE FF FF EA
+			1E FF 2F E1 FE FF FF EA FE FF FF EA FE FF FF EA
+			FE FF FF EA FE FF FF EA FE FF FF EA FE FF FF EA
+			FE FF FF EA FE FF FF EA FE FF FF EA FE FF FF EA
+			FE FF FF EA 5C 10 9F E5
+		</part>
+		<part name="theglad_igs027a_older.bin" crc="02fe6f52"/>
+
+		<!-- IGS027A EXTERNAL ARM ROM (encrypted; decrypted at load) -->
+		<part>0a 00200000 00000000</part>
+		<part name="u2.rom" crc="c7bcf2ae"/>
+
+		<!-- Ongo: this version's own internal ROM isn't dumped, so the later one
+		     above is used and the external ROM's jump table (0x82078) is patched
+		     to match it, as MAME's init_theglada does. The values are written
+		     pre-encrypted (pgm_theglad_decrypt mask), since the core decrypts the
+		     external ROM as it loads. -->
+		<patch offset="0x039260D4">B5 DB</patch>
+		<patch offset="0x039260D8">A1 EA</patch>
+		<patch offset="0x039260DC">79 B5</patch>
+		<patch offset="0x039260E0">31 EA</patch>
+		<patch offset="0x039260E4">DD 94</patch>
+		<patch offset="0x039260E8">89 4B</patch>
+		<patch offset="0x039260EC">75 12</patch>
+		<patch offset="0x039260F0">49 26</patch>
+		<patch offset="0x039260F4">7D 9E</patch>
+		<patch offset="0x039260F8">01 A6</patch>
+		<patch offset="0x039260FC">ED D0</patch>
+		<patch offset="0x03926100">F5 8B</patch>
+		<patch offset="0x03926104">B5 47</patch>
+		<patch offset="0x03926108">01 15</patch>
+		<patch offset="0x0392610C">05 4B</patch>
+		<patch offset="0x03926110">E9 FA</patch>
+		<patch offset="0x03926114">1D 95</patch>
+		<patch offset="0x03926118">E9 7B</patch>
+		<patch offset="0x0392611C">BD 37</patch>
+		<patch offset="0x03926120">D9 82</patch>
+		<patch offset="0x03926124">B1 5C</patch>
+		<patch offset="0x03926128">6D 0E</patch>
+		<patch offset="0x0392612C">55 A0</patch>
+		<patch offset="0x03926130">19 54</patch>
+		<patch offset="0x03926134">E1 84</patch>
+		<patch offset="0x03926138">99 6C</patch>
+		<patch offset="0x0392613C">41 24</patch>
+		<patch offset="0x03926140">59 D8</patch>
+		<patch offset="0x03926144">01 4C</patch>
+		<patch offset="0x03926148">19 0B</patch>
+		<patch offset="0x0392614C">01 16</patch>
+		<patch offset="0x03926150">11 6F</patch>
+		<patch offset="0x03926154">D9 51</patch>
+		<patch offset="0x03926158">F1 86</patch>
+		<patch offset="0x0392615C">BD 3A</patch>
+		<patch offset="0x03926160">69 9C</patch>
+		<patch offset="0x03926164">75 E0</patch>
+		<patch offset="0x03926168">D1 75</patch>
+		<patch offset="0x0392616C">5D C8</patch>
+		<patch offset="0x03926170">31 AA</patch>
+		<patch offset="0x03926174">35 75</patch>
+		<patch offset="0x03926178">E1 A8</patch>
+		<patch offset="0x0392617C">8D 21</patch>
+		<patch offset="0x03926180">01 0C</patch>
+		<patch offset="0x03926184">65 3F</patch>
+		<patch offset="0x03926188">59 23</patch>
+		<patch offset="0x0392618C">3D 2B</patch>
+		<patch offset="0x03926190">1D 18</patch>
+		<patch offset="0x03926194">41 EA</patch>
+		<patch offset="0x03926198">D9 9A</patch>
+		<patch offset="0x0392619C">71 8B</patch>
+		<patch offset="0x039261A0">F9 39</patch>
+		<patch offset="0x039261A4">39 30</patch>
+		<patch offset="0x039261A8">49 93</patch>
+		<patch offset="0x039261AC">29 A6</patch>
+		<patch offset="0x039261B0">FD C6</patch>
+		<patch offset="0x039261B4">79 7A</patch>
+		<patch offset="0x039261B8">25 92</patch>
+		<patch offset="0x039261BC">C5 E9</patch>
+		<patch offset="0x039261C0">B1 6F</patch>
+		<patch offset="0x039261C4">8D 99</patch>
+		<patch offset="0x039261C8">A9 E9</patch>
+		<patch offset="0x039261CC">6D D3</patch>
+		<patch offset="0x039261D0">59 FD</patch>
+		<patch offset="0x039261D4">91 F6</patch>
+		<patch offset="0x039261D8">71 E8</patch>
+		<patch offset="0x039261DC">39 82</patch>
+		<patch offset="0x039261E0">11 10</patch>
+		<patch offset="0x039261E4">D9 F8</patch>
+		<patch offset="0x039261E8">F9 AD</patch>
+		<patch offset="0x039261EC">A1 94</patch>
+		<patch offset="0x039261F0">FD 63</patch>
+		<patch offset="0x039261F4">8D 38</patch>
+		<patch offset="0x039261F8">A9 F8</patch>
+		<patch offset="0x039261FC">49 1B</patch>
+		<patch offset="0x03926200">29 E0</patch>
+		<patch offset="0x03926204">39 74</patch>
+		<patch offset="0x03926208">CD 73</patch>
+		<patch offset="0x0392620C">DD 9B</patch>
+		<patch offset="0x03926210">B9 71</patch>
+		<patch offset="0x03926214">B5 1B</patch>
+		<patch offset="0x03926218">51 75</patch>
+		<patch offset="0x0392621C">4D E9</patch>
+		<patch offset="0x03926220">C1 CF</patch>
+		<patch offset="0x03926224">15 4A</patch>
+		<patch offset="0x03926228">3D 63</patch>
+		<patch offset="0x0392622C">E5 11</patch>
+		<patch offset="0x03926230">CD D7</patch>
+		<patch offset="0x03926234">85 55</patch>
+		<patch offset="0x03926238">A1 2C</patch>
+		<patch offset="0x0392623C">9D F8</patch>
+		<patch offset="0x03926240">7D 13</patch>
+		<patch offset="0x03926244">65 54</patch>
+		<patch offset="0x03926248">21 A7</patch>
+		<patch offset="0x0392624C">FD E3</patch>
+		<patch offset="0x03926250">C5 42</patch>
+		<patch offset="0x03926254">85 E3</patch>
+		<patch offset="0x03926258">99 E6</patch>
+		<patch offset="0x0392625C">8D 41</patch>
+		<patch offset="0x03926260">7D 87</patch>
+		<patch offset="0x03926264">0D E4</patch>
+		<patch offset="0x03926268">FD AC</patch>
+		<patch offset="0x0392626C">AD 18</patch>
+		<patch offset="0x03926270">29 3A</patch>
+		<patch offset="0x03926274">F5 C3</patch>
+		<patch offset="0x03926278">09 31</patch>
+		<patch offset="0x0392627C">AD B7</patch>
+		<patch offset="0x03926280">29 74</patch>
+		<patch offset="0x03926284">F5 81</patch>
+		<patch offset="0x03926288">09 75</patch>
+		<patch offset="0x0392628C">AD 1E</patch>
+		<patch offset="0x03926290">B9 92</patch>
+		<patch offset="0x03926294">49 23</patch>
+		<patch offset="0x03926298">79 C4</patch>
+		<patch offset="0x0392629C">25 C7</patch>
+		<patch offset="0x039262A0">35 BB</patch>
+		<patch offset="0x039262A4">25 5B</patch>
+		<patch offset="0x039262A8">85 4D</patch>
+		<patch offset="0x039262AC">69 A9</patch>
+		<patch offset="0x039262B0">41 31</patch>
+		<patch offset="0x039262B4">19 05</patch>
+		<patch offset="0x039262B8">ED 50</patch>
+		<patch offset="0x039262BC">91 70</patch>
+		<patch offset="0x039262C0">49 8F</patch>
+		<patch offset="0x039262C4">D5 6B</patch>
+		<patch offset="0x039262C8">89 CF</patch>
+		<patch offset="0x039262CC">D5 5E</patch>
+		<patch offset="0x039262D0">29 8B</patch>
+		<patch offset="0x039262D4">BD A9</patch>
+		<patch offset="0x039262D8">91 B3</patch>
+		<patch offset="0x039262DC">45 E3</patch>
+	</rom>
+	<nvram index="8" size="131072"/>
+</misterromdescription>

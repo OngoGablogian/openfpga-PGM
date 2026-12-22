@@ -1,12 +1,16 @@
-*/src/fpga/db/
-*/src/fpga/incremental_db/
-*/src/fpga/output_files/
-*/src/fpga/*.qws
-*/src/fpga/*.smsg
-*/src/fpga/greybox_tmp/
-baseline/
+src/*/src/fpga/db/
+src/*/src/fpga/incremental_db/
+src/*/src/fpga/output_files/
+src/*/src/fpga/*.qws
+src/*/src/fpga/*.smsg
+src/*/src/fpga/greybox_tmp/
+# Bitstreams come from the Actions build, never the repo
 *.rbf_r
+# Packed games and builder output
 *.rom
+dist/Assets/pgm/common/
+pack-results.json
+PGM Pocket Output/
 # Last fitter seed that met timing (CI build, cached between runs)
 .fit-seed
 __pycache__/

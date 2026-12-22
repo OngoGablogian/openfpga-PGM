@@ -1,0 +1,34 @@
+{
+  "instance": {
+    "magic": "APF_VER_1",
+    "core_select": {
+      "id": 2,
+      "select": true
+    },
+    "data_path": "",
+    "data_slots": [
+      {
+        "id": 1,
+        "filename": "dwex101cn.rom"
+      },
+      {
+        "id": 2,
+        "filename": "dwex101cn.sav"
+      }
+    ],
+    "memory_writes": [
+      {
+        "address": "0xF0000020",
+        "data": "0x01330053"
+      },
+      {
+        "address": "0xF0000024",
+        "data": "0x00000006"
+      },
+      {
+        "address": "0xF0000028",
+        "data": "0x00000000"
+      }
+    ]
+  }
+}

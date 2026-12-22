@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Linux build of one of the bitstreams, run inside an ubuntu:22.04 container by
-# .github/workflows/baseline.yml. The argument names the source folder (type1,
-# classic, type2, type3, gladiator or demonfront). Like Build.ps1: map,
+# .github/workflows/build.yml. The argument names the source folder under src/
+# (type1, type2, classic, type3 or gladiator). Like Build.ps1: map,
 # then fit and a fresh quartus_sta per timing corner (<core>/tools/
 # Check-Corner.tcl), retrying the fit with the next seed in FIT_SEEDS if timing
 # fails, then asm, and the final checks and bit-reversal in tools/finish_build.py.
@@ -33,9 +33,9 @@ quartus_sh --version | head -n 3
 # keeps in the Actions cache) is tried first: after a small change it usually
 # passes again, which saves a whole fit. Then the rest of 1 2 3 in order.
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-CORE="${1:?usage: ci-build.sh type1|classic|type2|type3|gladiator|demonfront}"
-[ -d "$ROOT/$CORE/src/fpga" ] || { echo "No source folder $CORE/src/fpga" >&2; exit 1; }
-SEED_FILE="$ROOT/$CORE/.fit-seed"
+CORE="${1:?usage: ci-build.sh type1|classic|type2|type3|gladiator}"
+[ -d "$ROOT/src/$CORE/src/fpga" ] || { echo "No source folder src/$CORE/src/fpga" >&2; exit 1; }
+SEED_FILE="$ROOT/src/$CORE/.fit-seed"
 if [ -z "${FIT_SEEDS:-}" ]; then
     FIT_SEEDS="1 2 3"
     last=$(tr -dc '0-9' < "$SEED_FILE" 2>/dev/null || true)
@@ -46,7 +46,7 @@ if [ -z "${FIT_SEEDS:-}" ]; then
     fi
 fi
 
-cd "$ROOT/$CORE/src/fpga"
+cd "$ROOT/src/$CORE/src/fpga"
 echo "::group::quartus_map"
 quartus_map ap_core
 echo "::endgroup::"

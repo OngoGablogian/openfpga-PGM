@@ -2,8 +2,9 @@
 """Cross-platform port of the checks at the end of EmDav's Build.ps1 and of
 tools/Assert-PocketTiming.ps1: confirm the fit and assembly succeeded, confirm
 all four timing corners were measured after the fit with no negative slack,
-then bit-reverse ap_core.rbf into baseline/<source folder>.rbf_r, e.g.
-    python3 tools/finish_build.py type1   -> baseline/type1.rbf_r"""
+then bit-reverse ap_core.rbf into the core folder (the bitstreams listed in
+core.json):
+    python3 tools/finish_build.py type1 -> dist/Cores/Ongo.PGM/type1.rbf_r"""
 
 import hashlib
 import os
@@ -11,15 +12,14 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# Source folder -> bitstream file name.
-# Baseline builds of EmDav's unmodified cores, one source folder each.
-BITSTREAMS = {name: name + ".rbf_r" for name in
-              ("type1", "classic", "type2", "type3", "gladiator", "demonfront")}
-CORE_DIR = os.path.join(ROOT, "baseline")
+# Source folder (under src/) -> bitstream file name; each builds <folder>.rbf_r.
+CORE_BITSTREAMS = ("type1", "type2", "classic", "type3", "gladiator")  # in dist/Cores/Ongo.PGM (core.json)
+BITSTREAMS = {name: name + ".rbf_r" for name in CORE_BITSTREAMS}
 SOURCE = sys.argv[1] if len(sys.argv) == 2 else None
 if SOURCE not in BITSTREAMS:
     sys.exit("usage: finish_build.py " + "|".join(BITSTREAMS))
-REPORTS = os.path.join(ROOT, SOURCE, "src", "fpga", "output_files")
+CORE_DIR = os.path.join(ROOT, "dist", "Cores", "Ongo.PGM")
+REPORTS = os.path.join(ROOT, "src", SOURCE, "src", "fpga", "output_files")
 HEADER = "model\ttemperature_c\tvoltage_mv\tcheck\tclock\tslack_ns\tendpoint_tns_ns"
 KINDS = {"setup", "hold", "recovery", "removal", "mpw"}
 
